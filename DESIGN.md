@@ -14,7 +14,8 @@ prompt -> Claude Design (block component library) -> .schematic -> Schematica ->
 1. **Block dump** (client mod or command, run in a 2.9 instance): registry
    name + meta, display name, per-face textures, a direction rule per block
    family, and style tags (`stone-light`, `trim-dark`, `glass-clear`, `roof`...).
-2. **Component library**, uploaded with `/design-sync`: `<Structure>` (3D
+2. **Component library**, published with `/design-sync` to a Design System
+   artifact in Claude (claude.ai/design until it closed in December 2026): `<Structure>` (3D
    view, layer slider, material list, export), `<Block>`, `<Fill>`,
    `<Hollow>`, `<Stairs facing upsideDown>`, `<Slab top>`, `<Pillar axis>`,
    then building-level `<Floor>`, `<Walls>`, `<Roof style overhang>`,

@@ -1,8 +1,12 @@
 # GTNH Blueprint
 
-A design system for [Claude Design](https://claude.ai/design) that builds
-GregTech: New Horizons 2.9 buildings out of real pack blocks, and exports them
-as schematics you can print in game.
+> Fork of [philipxjm/gtnh-blueprint](https://github.com/philipxjm/gtnh-blueprint),
+> with the setup updated for Claude Design's move into Claude. Standalone
+> claude.ai/design closed on 14 December 2026.
+
+A design system for Claude Design that builds GregTech: New Horizons 2.9
+buildings out of real pack blocks, and exports them as schematics you can
+print in game.
 
 You describe a building, and Claude Design's agent builds it from these
 components. It draws the result in 3D with the pack's own textures, lists the
@@ -32,31 +36,47 @@ Screenshots and a walkthrough: **https://philipxjm.github.io/gtnh-blueprint/**
   **Export .schematic** (Schematica), **Export WorldEdit**
   (`//schem load` + `//paste`) and **Copy blueprint** (JSON).
 
-## Set it up in your own Claude Design
+## Set it up in Claude
+
+Claude Design lives in Claude now. A design system there is a **Design
+System artifact** on claude.ai, and `/design-sync` in Claude Code builds this
+library and publishes it to one. `/design-login` only signed in to the old
+standalone claude.ai/design, so you don't need it.
 
 You need [Claude Code](https://claude.com/claude-code) signed in with a
-claude.ai account that has Claude Design, plus Node 22 and git.
+claude.ai account whose plan allows artifacts and design systems, plus
+Node 22 or newer and git.
 
 ```sh
-git clone https://github.com/philipxjm/gtnh-blueprint.git
+git clone https://github.com/AnujCtrl/gtnh-blueprint.git
 cd gtnh-blueprint/library
 npm ci
 npm run build
 ```
 
-1. Open `library/.design-sync/config.json` and **delete the `"projectId"`
-   line**. It points at my Claude Design project, which you can't access.
-   Without it, the sync creates a fresh project for you.
-2. Start Claude Code in `library/` (`claude`) and run **`/design-sync`**.
-   If it asks you to sign in to Claude Design, run `/design-login` first.
-3. The sync builds the components, checks every preview card, then asks you
-   to confirm creating a project (call it what you like, e.g. "GTNH
-   Blueprint") and to approve the upload. The first run can take a while.
-4. In Claude Design, start a new design and pick that design system. Then
-   prompt it, e.g.:
+1. Start Claude Code in `library/` (`claude`) and run **`/design-sync`**.
+   Start it in `library/`, not the repo root: the `.design-sync/` folder
+   there makes `library/` the sync root. Use a terminal session on your own
+   machine; a cloud or Remote Control session can't publish.
+2. The first run is a full import. It checks every preview card in a
+   headless browser (it asks to install Playwright for that), asks you to
+   name a new Design System artifact (e.g. "GTNH Blueprint"), then says how
+   much it will send and asks you to approve publishing. The first run can
+   take a while.
+3. The artifact starts private to you. Its page on claude.ai is read-only:
+   change the design system here and run `/design-sync` again. The sync
+   records the artifact in `library/.design-sync/artifact.json`; commit it so
+   later syncs update the same artifact. If you fork a copy that already has
+   one, delete it first: it names someone else's artifact.
+4. In Claude, start a design with that design system and prompt it, e.g.:
    > A two-storey marble villa, 13x9, ArchitectureCraft brick gable roof
    > with a ridge, dark-oak window frames with glass, black glass windows on
    > the ground floor outlined in white Lapis Caelestis strips.
+
+If `/design-sync` says no "Design System" type is available, design systems
+are off for your plan or organization (on Enterprise an owner turns them on
+under Organization settings > Artifacts). If it says its publishing tools are
+missing, check `/mcp`.
 
 ## Getting it into the game
 
